@@ -261,7 +261,7 @@
   function embedFor(url) {
     let m;
     if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
-      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&enablejsapi=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
       return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&byline=0&title=0${m[2] ? "&h=" + m[2] : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     if ((m = url.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/)))
@@ -271,6 +271,16 @@
   const dlg = $("player");
   function openPlayer(url, title) {
     $("frame").innerHTML = embedFor(url);
+    // Browsers start autoplaying YouTube muted, and YouTube then turns captions
+    // on. The visitor just clicked, so ask the player to unmute and drop captions.
+    const yt = $("frame").querySelector('iframe[src*="youtube"]');
+    if (yt) yt.addEventListener("load", () => {
+      const send = (func, args = []) => yt.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      [300, 1000, 2000, 3500].forEach((ms) => setTimeout(() => {
+        send("unMute"); send("setVolume", [100]);
+        send("unloadModule", ["captions"]); send("unloadModule", ["cc"]);
+      }, ms));
+    });
     dlg.classList.toggle("vertical", /instagram\.com|youtube\.com\/shorts/.test(url));
     $("player-title").textContent = title;
     dlg.showModal();
