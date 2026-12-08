@@ -22,55 +22,59 @@ window.SITE = {
     poster: "media/splash-poster.jpg", // shown while it loads
     // "B A R D O" showreel (1:22). Clear this and the opening
     // screen scrolls to your work instead.
-    watch: "https://youtu.be/VjR7I8kPlRw",
+    watch: "https://vimeo.com/1000487164",
   },
 };
 
 // Order here = order on the page.
 //  brand  : the headline of each row, written exactly as the brand writes it.
 //  title  : the project name, shown small after the brand.
+//  vertical: add "vertical: true," for tall (9:16) videos.
 window.PROJECTS = [
   {
     brand: "Mercedes-Benz",
     title: "EQ Presents: Tim Swift",
     role: "Producer / Director / Editor",
     preview: "media/tim-swift.mp4",
-    watch: "https://youtu.be/Vh3iqQuZE80",
+    watch: "https://vimeo.com/305553782",
   },
   {
     brand: "Life Time",
     title: "Austin Rattler",
     role: "Producer / Shooter / Editor",
     preview: "media/austin-rattler.mp4",
-    watch: "https://www.youtube.com/watch?v=zsS5U32LolA",
+    watch: "https://vimeo.com/1253755060",
   },
   {
     brand: "Dr Pepper",
     title: "It's a Pepper Thing",
     role: "Production Crew",
     preview: "media/dr-pepper.mp4",
-    watch: "https://youtube.com/shorts/2I1XPKg__00",
+    watch: "https://vimeo.com/1253755070",
+    vertical: true, // tall player
   },
   {
     brand: "New Era",
     title: "Burnt Orange",
     role: "2nd Shooter",
     preview: "media/new-era.mp4",
-    watch: "https://youtube.com/shorts/Y95yzSqgppA",
+    watch: "https://vimeo.com/1253755072",
+    vertical: true, // tall player
   },
   {
     brand: "Cicis Pizza",
     title: "Pizza Night",
     role: "2nd Shooter",
     preview: "media/cicis.mp4",
-    watch: "https://youtube.com/shorts/0f98iwensCQ",
+    watch: "https://vimeo.com/1253755065",
+    vertical: true, // tall player
   },
   {
     brand: "BBVA",
     title: "Harvey One Year Later",
     role: "Producer / Director",
     preview: "media/harvey.mp4",
-    watch: "https://youtu.be/nDwgnjF1X6g",
+    watch: "https://vimeo.com/287686431",
   },
   {
     brand: "Stunt Club!",

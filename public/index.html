@@ -209,8 +209,8 @@
     const inline = li.querySelector(".inline");
     if (p.preview) inline.dataset.src = p.preview; else inline.remove();
     if (p.poster) inline.poster = p.poster;
-    li.addEventListener("click", () => openPlayer(p.watch, label));
-    li.addEventListener("keydown", (e) => e.key === "Enter" && openPlayer(p.watch, label));
+    li.addEventListener("click", () => openPlayer(p.watch, label, p.vertical));
+    li.addEventListener("keydown", (e) => e.key === "Enter" && openPlayer(p.watch, label, p.vertical));
     li.addEventListener("mouseenter", () => show(i));
     li.addEventListener("focus", () => show(i));
     $("list").append(li);
@@ -263,13 +263,13 @@
     if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
       return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&enablejsapi=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
-      return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&byline=0&title=0${m[2] ? "&h=" + m[2] : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&byline=0&title=0&portrait=0&dnt=1${m[2] ? "&h=" + m[2] : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     if ((m = url.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/)))
       return `<iframe src="https://www.instagram.com/reel/${m[1]}/embed/" allowfullscreen scrolling="no"></iframe>`;
     return `<video src="${url}" controls autoplay playsinline></video>`;
   }
   const dlg = $("player");
-  function openPlayer(url, title) {
+  function openPlayer(url, title, vertical) {
     $("frame").innerHTML = embedFor(url);
     // Browsers start autoplaying YouTube muted, and YouTube then turns captions
     // on. The visitor just clicked, so ask the player to unmute and drop captions.
@@ -281,7 +281,7 @@
         send("unloadModule", ["captions"]); send("unloadModule", ["cc"]);
       }, ms));
     });
-    dlg.classList.toggle("vertical", /instagram\.com|youtube\.com\/shorts/.test(url));
+    dlg.classList.toggle("vertical", !!vertical || /instagram\.com|youtube\.com\/shorts/.test(url));
     $("player-title").textContent = title;
     dlg.showModal();
   }
