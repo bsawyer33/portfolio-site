@@ -1,6 +1,10 @@
+# Plain static site: nothing to build, publish the public/ folder as-is.
 [build]
-  command = "hugo --minify"
   publish = "public"
+  command = "echo 'No build step: publishing public/ as-is'"
 
-[build.environment]
-  HUGO_VERSION = "0.163.3"
+# Always re-check projects.js so edits show up right away.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
