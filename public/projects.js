@@ -81,6 +81,6 @@ window.PROJECTS = [
     title: "Club Sandwich",
     role: "Producer / Editor",
     preview: "media/club-sandwich.mp4",
-    watch: "https://www.youtube.com/watch?v=8QuwfDXT2cw",
+    watch: "https://vimeo.com/1253756323",
   },
 ];
