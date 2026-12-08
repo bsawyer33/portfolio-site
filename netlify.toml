@@ -1,9 +1,9 @@
-# Plain static site: no build step, publish the folder as-is.
+# Plain static site: nothing to build, publish the public/ folder as-is.
 [build]
-  publish = "."
-  command = ""
+  publish = "public"
+  command = "echo 'No build step: publishing public/ as-is'"
 
-# Always re-check projects.js and index.html so edits show up right away.
+# Always re-check projects.js so edits show up right away.
 [[headers]]
   for = "/*.js"
   [headers.values]
