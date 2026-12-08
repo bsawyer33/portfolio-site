@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bardo</title>
+<meta name="description" content="bardo: Braeden Sawyer, producer, editor and shooter." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f2efe8;
+    --dim: rgba(242, 239, 232, 0.38);
+    --accent: #FF7300;
+    --accent-ink: #0a0a0a;
+    --display: Outfit, "Futura", system-ui, sans-serif;
+    --pad: clamp(16px, 3vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 15px/1.5 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+
+  /* film grain over everything */
+  body::after {
+    content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1s steps(6) infinite;
+  }
+  @keyframes grain {
+    0%,100% { transform: translate(0,0) } 20% { transform: translate(-3%,2%) } 40% { transform: translate(2%,-3%) }
+    60% { transform: translate(-2%,-1%) } 80% { transform: translate(3%,3%) }
+  }
+
+  /* header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: var(--pad); mix-blend-mode: difference;
+  }
+  header nav { display: flex; gap: 24px; }
+  header a:hover { color: var(--accent); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; }
+  .brand .mono-mark { height: 22px; width: auto; transition: transform .4s; }
+  .brand:hover .mono-mark { transform: rotate(-8deg); }
+  .rec { display: inline-flex; align-items: center; gap: 8px; }
+  .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite; transition: background .3s; }
+  @keyframes blink { 50% { opacity: .15 } }
+
+  /* hero */
+  .hero { position: relative; height: 100svh; overflow: hidden; cursor: pointer; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) contrast(1.05); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 30%, transparent 55%, rgba(10,10,10,1)); }
+  .hero-text { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); z-index: 2; mix-blend-mode: difference; }
+  .hero h1 { line-height: 0; }
+  .hero .wordmark { width: clamp(260px, 64vw, 1200px); height: auto; display: block; }
+  .hero .meta { display: flex; justify-content: space-between; margin-bottom: 1.2vw; }
+  .play-reel { display: inline-flex; align-items: center; gap: 10px; }
+  .play-reel span { width: 0; height: 0; border-left: 10px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+
+  /* work index */
+  #work { position: relative; padding: 18vh var(--pad) 12vh; clip-path: inset(0); }
+  .stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; }
+  .stage.on { opacity: 1; }
+  .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
+  .stage video.active { opacity: .55; }
+  .section-label { position: relative; z-index: 1; display: flex; justify-content: space-between; color: var(--dim); padding-bottom: 14px; border-bottom: 1px solid rgba(242,239,232,.15); }
+  .list { position: relative; z-index: 1; list-style: none; }
+  .row {
+    display: grid; grid-template-columns: 3.5em 1fr auto; align-items: start; gap: 16px;
+    padding: 1.2vw 0; border-bottom: 1px solid rgba(242,239,232,.15); cursor: pointer;
+    transition: opacity .3s, color .3s;
+  }
+  .row .n { color: var(--dim); }
+  .row h2 { font: 700 clamp(40px, 7.5vw, 136px)/1 var(--display); letter-spacing: -.035em; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .row h2 .brand-name { transition: color .3s; }
+  .row:hover h2 .brand-name { color: var(--accent); }
+  .row h2 .sub { display: block; margin-top: .35em; font: 400 clamp(14px, 1.3vw, 20px)/1.2 Inter, system-ui, sans-serif; letter-spacing: 0; color: var(--dim); transition: color .3s; }
+  .row:hover h2 .sub { color: var(--fg); }
+  .row .info { text-align: right; display: grid; gap: 2px; }
+  .row .info b { font-weight: 500; }
+  .list:hover .row { opacity: .22; }
+  .list:hover .row:hover { opacity: 1; }
+  .row:hover h2 { transform: translateX(.18em); }
+  .row .inline { display: none; }
+
+  /* cursor label */
+  .cursor {
+    position: fixed; z-index: 30; left: 0; top: 0; pointer-events: none;
+    padding: 8px 12px; background: var(--accent); color: var(--accent-ink); transition: transform .2s, background .3s, color .3s; border-radius: 99px;
+    transform: translate(-50%, -50%) scale(0); transition: transform .2s;
+  }
+  .cursor.on { transform: translate(-50%, -50%) scale(1); }
+
+  /* about */
+  #about { position: relative; z-index: 1; background: var(--bg); padding: 14vh var(--pad) var(--pad); }
+  #about p { font-size: clamp(20px, 2.2vw, 32px); line-height: 1.3; max-width: 42ch; white-space: pre-line; }
+  .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .links a { color: var(--dim); } .links a:hover { color: var(--fg); }
+  footer { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 10vh var(--pad) var(--pad); color: var(--dim); }
+
+  /* player */
+  dialog { border: 0; padding: 0; background: transparent; width: min(92vw, 160vh); max-width: none; max-height: none; margin: auto; overflow: visible; }
+  dialog::backdrop { background: rgba(0,0,0,.92); backdrop-filter: blur(8px); }
+  .frame { position: relative; aspect-ratio: 16/9; background: #000; }
+  .frame iframe, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  dialog.vertical { width: min(92vw, 440px); }
+  dialog.vertical .frame { aspect-ratio: auto; height: min(84vh, 780px); background: #fff; }
+  .player-bar { display: flex; justify-content: space-between; padding: 14px 0; }
+  .close { background: none; border: 0; color: var(--fg); cursor: pointer; }
+  .close:hover { color: var(--accent); }
+
+  /* touch screens: no hover, so play inline previews as rows scroll into view */
+  @media (hover: none), (max-width: 760px) {
+    .stage, .cursor { display: none; }
+    .list:hover .row { opacity: 1; }
+    .row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+    .row .n { display: none; }
+    .row .info { text-align: left; grid-auto-flow: column; justify-content: start; gap: 12px; }
+    .row .inline { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #111; order: -1; }
+    header nav { gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::after, .rec::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand mono" aria-label="bardo home"><svg class="mono-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1358.69 476.63 89.85 130.30" fill="currentColor"><path d="M 1443.808594 538.9375 C 1440.648438 532.054688 1436.171875 526.691406 1430.378906 522.84375 C 1424.585938 519 1417.613281 517.078125 1409.464844 517.078125 C 1402.925781 517.078125 1397.015625 518.367188 1391.738281 520.949219 C 1386.457031 523.535156 1382.441406 527.234375 1379.6875 532.054688 L 1379.6875 476.628906 L 1358.6875 476.628906 L 1358.6875 540.308594 C 1358.6875 552.003906 1368.167969 561.488281 1379.867188 561.488281 C 1379.910156 556.46875 1380.878906 552.078125 1382.785156 548.320312 C 1384.734375 544.476562 1387.519531 541.433594 1391.136719 539.195312 C 1394.75 536.960938 1398.964844 535.839844 1403.785156 535.839844 C 1408.71875 535.839844 1412.964844 536.960938 1416.523438 539.195312 C 1420.078125 541.433594 1422.777344 544.507812 1424.613281 548.40625 C 1426.449219 552.308594 1427.367188 556.785156 1427.367188 561.832031 C 1427.367188 566.882812 1426.449219 571.359375 1424.613281 575.257812 C 1422.777344 579.160156 1420.078125 582.203125 1416.523438 584.382812 C 1412.964844 586.5625 1408.71875 587.652344 1403.785156 587.652344 C 1398.964844 587.652344 1394.75 586.59375 1391.136719 584.46875 C 1387.519531 582.34375 1384.734375 579.304688 1382.785156 575.34375 C 1381.003906 571.730469 1380.046875 567.660156 1379.890625 563.132812 L 1379.867188 563.132812 C 1368.167969 563.132812 1358.6875 572.617188 1358.6875 584.316406 L 1358.6875 604.695312 L 1378.136719 604.695312 L 1379.515625 591.4375 C 1382.039062 596.257812 1385.855469 600.046875 1390.960938 602.800781 C 1396.066406 605.554688 1401.777344 606.933594 1408.089844 606.933594 C 1416.234375 606.933594 1423.351562 605.066406 1429.433594 601.335938 C 1435.515625 597.609375 1440.21875 592.417969 1443.546875 585.757812 C 1446.875 579.105469 1448.539062 571.472656 1448.539062 562.867188 C 1448.539062 553.800781 1446.960938 545.824219 1443.808594 538.9375 "/></svg><span class="rec" id="brand"></span></a>
+  <nav class="mono"><a href="#work">Work</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Play reel">
+  <video id="hero-video" autoplay muted loop playsinline></video>
+  <div class="hero-text">
+    <div class="meta mono"><span id="hero-role"></span><span class="play-reel"><span></span>Play reel</span></div>
+    <h1 id="hero-name"><svg class="wordmark" role="img" aria-label="bardo" xmlns="http://www.w3.org/2000/svg" viewBox="476.92 476.63 423.61 130.30" fill="currentColor"><path d="M 606.882812 591.09375 C 613.421875 591.09375 618.613281 589.261719 622.460938 585.585938 C 626.304688 581.914062 628.226562 576.808594 628.226562 570.269531 L 628.226562 565.789062 L 610.496094 567.167969 C 603.953125 567.742188 599.308594 569.09375 596.554688 571.214844 C 593.800781 573.339844 592.421875 576.121094 592.421875 579.5625 C 592.421875 583.347656 593.683594 586.21875 596.210938 588.167969 C 598.730469 590.121094 602.289062 591.09375 606.882812 591.09375 M 600.167969 606.933594 C 591.214844 606.933594 584.128906 604.496094 578.910156 599.617188 C 573.6875 594.738281 571.078125 588.339844 571.078125 580.421875 C 571.078125 572.621094 573.800781 566.394531 579.253906 561.746094 C 584.703125 557.097656 592.476562 554.375 602.578125 553.570312 L 628.054688 551.503906 L 628.054688 549.613281 C 628.054688 545.710938 627.335938 542.585938 625.902344 540.230469 C 624.464844 537.878906 622.429688 536.15625 619.789062 535.066406 C 617.148438 533.976562 614.050781 533.429688 610.496094 533.429688 C 604.296875 533.429688 599.535156 534.664062 596.210938 537.132812 C 592.878906 539.601562 591.214844 543.070312 591.214844 547.546875 L 573.316406 547.546875 C 573.316406 541.347656 574.890625 535.984375 578.046875 531.449219 C 581.203125 526.917969 585.679688 523.390625 591.476562 520.863281 C 597.269531 518.34375 603.953125 517.078125 611.527344 517.078125 C 619.214844 517.078125 625.816406 518.429688 631.324219 521.121094 C 636.832031 523.820312 641.074219 527.835938 644.0625 533.171875 C 647.042969 538.507812 648.535156 545.136719 648.535156 553.054688 L 648.535156 604.695312 L 630.117188 604.695312 L 628.570312 592.128906 C 626.734375 596.492188 623.203125 600.046875 617.984375 602.800781 C 612.761719 605.554688 606.820312 606.933594 600.167969 606.933594 "/><path d="M 713.945312 519.316406 L 713.945312 538.765625 L 706.199219 538.765625 C 698.511719 538.765625 692.484375 540.804688 688.125 544.878906 C 683.765625 548.953125 681.585938 555.121094 681.585938 563.382812 L 681.585938 604.695312 L 660.585938 604.695312 L 660.585938 519.832031 L 680.382812 519.832031 L 682.101562 537.390625 L 680.035156 537.390625 C 681.179688 531.769531 683.878906 527.175781 688.125 523.621094 C 692.371094 520.0625 697.878906 518.28125 704.652344 518.28125 C 706.140625 518.28125 707.632812 518.34375 709.128906 518.453125 C 710.617188 518.570312 712.226562 518.859375 713.945312 519.316406 "/><path d="M 830.648438 562.003906 C 830.648438 567.167969 831.710938 571.703125 833.832031 575.605469 C 835.957031 579.503906 838.824219 582.546875 842.441406 584.726562 C 846.054688 586.910156 850.273438 587.996094 855.09375 587.996094 C 859.910156 587.996094 864.15625 586.910156 867.832031 584.726562 C 871.503906 582.546875 874.371094 579.503906 876.4375 575.605469 C 878.503906 571.703125 879.535156 567.167969 879.535156 562.003906 C 879.535156 556.730469 878.503906 552.164062 876.4375 548.320312 C 874.371094 544.476562 871.503906 541.464844 867.832031 539.28125 C 864.15625 537.105469 859.910156 536.011719 855.09375 536.011719 C 850.273438 536.011719 846.054688 537.105469 842.441406 539.28125 C 838.824219 541.464844 835.957031 544.476562 833.832031 548.320312 C 831.710938 552.164062 830.648438 556.730469 830.648438 562.003906 M 809.648438 562.003906 C 809.648438 553.167969 811.597656 545.394531 815.5 538.679688 C 819.402344 531.96875 824.796875 526.71875 831.683594 522.933594 C 838.566406 519.144531 846.371094 517.25 855.09375 517.25 C 863.925781 517.25 871.761719 519.144531 878.589844 522.933594 C 885.414062 526.71875 890.78125 531.96875 894.683594 538.679688 C 898.582031 545.394531 900.535156 553.167969 900.535156 562.003906 C 900.535156 570.84375 898.582031 578.617188 894.683594 585.328125 C 890.78125 592.042969 885.414062 597.292969 878.589844 601.078125 C 871.761719 604.867188 863.925781 606.757812 855.09375 606.757812 C 846.371094 606.757812 838.566406 604.867188 831.683594 601.078125 C 824.796875 597.292969 819.402344 592.042969 815.5 585.328125 C 811.597656 578.617188 809.648438 570.84375 809.648438 562.003906 "/><path d="M 562.042969 538.9375 C 558.886719 532.054688 554.410156 526.691406 548.617188 522.84375 C 542.820312 519 535.847656 517.078125 527.703125 517.078125 C 521.160156 517.078125 515.25 518.367188 509.972656 520.949219 C 504.691406 523.535156 500.675781 527.234375 497.921875 532.054688 L 497.921875 476.628906 L 476.921875 476.628906 L 476.921875 540.308594 C 476.921875 552.003906 486.40625 561.488281 498.101562 561.488281 C 498.144531 556.46875 499.113281 552.078125 501.019531 548.320312 C 502.96875 544.476562 505.753906 541.433594 509.371094 539.195312 C 512.984375 536.960938 517.203125 535.839844 522.019531 535.839844 C 526.953125 535.839844 531.203125 536.960938 534.757812 539.195312 C 538.316406 541.433594 541.011719 544.507812 542.847656 548.40625 C 544.683594 552.308594 545.605469 556.785156 545.605469 561.832031 C 545.605469 566.882812 544.683594 571.359375 542.847656 575.257812 C 541.011719 579.160156 538.316406 582.203125 534.757812 584.382812 C 531.203125 586.5625 526.953125 587.652344 522.019531 587.652344 C 517.203125 587.652344 512.984375 586.59375 509.371094 584.46875 C 505.753906 582.34375 502.96875 579.304688 501.019531 575.34375 C 499.238281 571.730469 498.28125 567.660156 498.125 563.132812 L 498.101562 563.132812 C 486.40625 563.132812 476.921875 572.617188 476.921875 584.316406 L 476.921875 604.695312 L 496.375 604.695312 L 497.75 591.4375 C 500.273438 596.257812 504.089844 600.046875 509.195312 602.800781 C 514.300781 605.554688 520.011719 606.933594 526.324219 606.933594 C 534.472656 606.933594 541.585938 605.066406 547.667969 601.335938 C 553.75 597.609375 558.453125 592.417969 561.785156 585.757812 C 565.109375 579.105469 566.773438 571.472656 566.773438 562.867188 C 566.773438 553.800781 565.195312 545.824219 562.042969 538.9375 "/><path d="M 780.355469 563.132812 C 780.195312 567.660156 779.207031 571.730469 777.375 575.34375 C 775.367188 579.304688 772.582031 582.34375 769.027344 584.46875 C 765.46875 586.59375 761.222656 587.652344 756.289062 587.652344 C 751.46875 587.652344 747.277344 586.5625 743.722656 584.382812 C 740.164062 582.203125 737.441406 579.160156 735.546875 575.257812 C 733.652344 571.359375 732.707031 566.882812 732.707031 561.832031 C 732.707031 556.785156 733.652344 552.308594 735.546875 548.40625 C 737.441406 544.507812 740.164062 541.433594 743.722656 539.199219 C 747.277344 536.960938 751.46875 535.839844 756.289062 535.839844 C 761.222656 535.839844 765.46875 536.960938 769.027344 539.199219 C 772.582031 541.433594 775.367188 544.476562 777.375 548.320312 C 779.335938 552.078125 780.335938 556.46875 780.378906 561.488281 C 791.980469 561.488281 801.386719 552.082031 801.386719 540.480469 L 801.386719 476.628906 L 780.558594 476.628906 L 780.558594 530.503906 C 777.917969 526.261719 774.132812 522.960938 769.199219 520.605469 C 764.265625 518.257812 758.8125 517.078125 752.847656 517.078125 C 744.351562 517.078125 737.011719 519.03125 730.8125 522.929688 C 724.617188 526.832031 719.882812 532.199219 716.613281 539.023438 C 713.34375 545.855469 711.707031 553.6875 711.707031 562.519531 C 711.707031 571.359375 713.34375 579.105469 716.613281 585.757812 C 719.882812 592.417969 724.472656 597.609375 730.382812 601.335938 C 736.292969 605.0625 743.378906 606.929688 751.640625 606.929688 C 758.066406 606.929688 763.890625 605.554688 769.113281 602.800781 C 774.332031 600.046875 778.207031 596.261719 780.730469 591.4375 L 782.109375 604.695312 L 801.386719 604.695312 L 801.386719 584.144531 C 801.386719 572.539062 791.980469 563.132812 780.378906 563.132812 Z M 780.355469 563.132812 "/></svg></h1>
+  </div>
+</section>
+
+<section id="work">
+  <div class="stage" id="stage"></div>
+  <div class="section-label mono"><span>Selected work</span><span id="count"></span></div>
+  <ol class="list" id="list"></ol>
+</section>
+
+<section id="about">
+  <p id="about-text"></p>
+</section>
+
+<footer class="mono"><span id="copy"></span><span id="loc"></span></footer>
+
+<div class="cursor mono" id="cursor">▶ Watch</div>
+
+<dialog id="player">
+  <div class="player-bar mono"><span id="player-title"></span><button class="close mono" id="close">Close ✕</button></div>
+  <div class="frame" id="frame"></div>
+</dialog>
+
+<script src="projects.js"></script>
+<script>
+  const S = window.SITE, P = window.PROJECTS;
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // ── fill in text ──
+  document.title = `${S.name} — ${S.role}`;
+  $("brand").textContent = S.name;
+  $("hero-role").textContent = S.role;
+  if (S.reel.poster) $("hero-video").poster = S.reel.poster;
+  $("hero-video").src = S.reel.preview;
+  $("about-text").textContent = S.about;
+  $("count").textContent = `${pad(P.length)} projects`;
+  $("copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
+  $("loc").textContent = S.location;
+  (S.links || []).forEach((l) => {
+    const a = Object.assign(document.createElement("a"), { href: l.url, textContent: l.label, target: "_blank", rel: "noopener" });
+    $("links")?.append(a);
+  });
+
+  // ── project list + hover stage ──
+  const stage = $("stage");
+  const stageVids = P.map((p, i) => {
+    const li = document.createElement("li");
+    li.className = "row";
+    li.tabIndex = 0;
+    li.innerHTML = `
+      <video class="inline" muted loop playsinline preload="none"></video>
+      <span class="n mono">${pad(i + 1)}</span>
+      <h2><span class="brand-name"></span><span class="sub"></span></h2>
+      <span class="info mono"><span></span></span>`;
+    li.querySelector(".brand-name").textContent = p.brand || p.title;
+    li.querySelector(".sub").textContent = p.brand ? p.title : "";
+    const info = li.querySelectorAll(".info > *");
+    info[0].textContent = p.role;
+    const label = p.brand ? `${p.brand} — ${p.title}` : p.title;
+    const inline = li.querySelector(".inline");
+    if (p.preview) inline.dataset.src = p.preview; else inline.remove();
+    if (p.poster) inline.poster = p.poster;
+    li.addEventListener("click", () => openPlayer(p.watch, label));
+    li.addEventListener("keydown", (e) => e.key === "Enter" && openPlayer(p.watch, label));
+    li.addEventListener("mouseenter", () => show(i));
+    li.addEventListener("focus", () => show(i));
+    $("list").append(li);
+
+    const v = document.createElement("video");
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "metadata" });
+    if (p.preview) v.src = p.preview;
+    if (p.poster) v.poster = p.poster;
+    stage.append(v);
+    return v;
+  });
+
+  // brand colorways from the logo file, one per project, cycling
+  const ACCENTS = [["#FF7300", "#0a0a0a"], ["#5E24FF", "#ffffff"], ["#FF3968", "#0a0a0a"]];
+  const root = document.documentElement.style;
+  let current = -1;
+  function show(i) {
+    const [a, ink] = ACCENTS[i % ACCENTS.length];
+    root.setProperty("--accent", a); root.setProperty("--accent-ink", ink);
+    stage.classList.add("on");
+    if (i === current) return;
+    stageVids.forEach((v, j) => {
+      if (j === i) { v.classList.add("active"); if (v.src) v.play().catch(() => {}); }
+      else { v.classList.remove("active"); setTimeout(() => !v.classList.contains("active") && v.pause(), 450); }
+    });
+    current = i;
+  }
+  $("list").addEventListener("mouseleave", () => { stage.classList.remove("on"); });
+
+  // cursor label
+  const cur = $("cursor");
+  addEventListener("mousemove", (e) => { cur.style.left = e.clientX + "px"; cur.style.top = e.clientY + "px"; });
+  $("list").addEventListener("mouseenter", () => cur.classList.add("on"));
+  $("list").addEventListener("mouseleave", () => cur.classList.remove("on"));
+  $("hero").addEventListener("mouseenter", () => { cur.textContent = S.reel.watch ? "▶ Play reel" : "↓ View work"; cur.classList.add("on"); });
+  $("hero").addEventListener("mouseleave", () => { cur.textContent = "▶ Watch"; cur.classList.remove("on"); });
+  const hasReel = !!S.reel.watch;
+  if (!hasReel) document.querySelector(".play-reel").lastChild.textContent = "View work";
+  $("hero").addEventListener("click", () => hasReel ? openPlayer(S.reel.watch, "Reel") : $("work").scrollIntoView());
+
+  // touch screens: play inline previews when they scroll into view
+  const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.5 });
+  if (matchMedia("(hover: none), (max-width: 760px)").matches) document.querySelectorAll(".inline").forEach((v) => io.observe(v));
+
+  // ── player ──
+  function embedFor(url) {
+    let m;
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
+      return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&byline=0&title=0${m[2] ? "&h=" + m[2] : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    if ((m = url.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/)))
+      return `<iframe src="https://www.instagram.com/reel/${m[1]}/embed/" allowfullscreen scrolling="no"></iframe>`;
+    return `<video src="${url}" controls autoplay playsinline></video>`;
+  }
+  const dlg = $("player");
+  function openPlayer(url, title) {
+    $("frame").innerHTML = embedFor(url);
+    dlg.classList.toggle("vertical", /instagram\.com|youtube\.com\/shorts/.test(url));
+    $("player-title").textContent = title;
+    dlg.showModal();
+  }
+  dlg.addEventListener("close", () => { $("frame").innerHTML = ""; });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  $("close").addEventListener("click", () => dlg.close());
+</script>
+</body>
+</html>
