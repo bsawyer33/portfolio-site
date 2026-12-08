@@ -15,8 +15,8 @@ window.SITE = {
   about:
     // \n starts a new line on the page
     "Welcome to the bardo.\n" +
-    "Adventure races,\n" +
-    "Brand content, and Athlete-led campaigns.",
+    "Adventure races, brand content,\n" +
+    "and athlete-led campaigns.",
   reel: {
     preview: "media/splash.mp4", // the 40s "Bardo Splash Page" video, silent
     poster: "media/splash-poster.jpg", // shown while it loads
