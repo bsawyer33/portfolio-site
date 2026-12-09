@@ -37,7 +37,6 @@ window.PROJECTS = [
     title: "EQ Presents: Tim Swift",
     role: "Producer / Director / Editor",
     preview: "media/tim-swift.mp4",
-    hover: "#ffffff", // hover color; leave out to use orange / purple / pink
     watch: "https://vimeo.com/305553782",
   },
   {
@@ -83,6 +82,7 @@ window.PROJECTS = [
     title: "Club Sandwich",
     role: "Producer / Editor",
     preview: "media/club-sandwich.mp4",
+    hover: "#ffffff", // hover color; leave out to use the pink / peach / lavender cycle
     watch: "https://vimeo.com/1253756323",
   },
 ];
