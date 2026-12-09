@@ -14,7 +14,7 @@
     --bg: #0a0a0a;
     --fg: #f2efe8;
     --dim: rgba(242, 239, 232, 0.38);
-    --accent: #F989AE;
+    --accent: #FFA58A;
     --accent-ink: #0a0a0a;
     --display: Outfit, "Futura", system-ui, sans-serif;
     --pad: clamp(16px, 3vw, 40px);
@@ -232,7 +232,8 @@
   });
 
   // brand colorways from the logo file, one per project, cycling
-  const ACCENTS = [["#F989AE", "#0a0a0a"], ["#FFA58A", "#0a0a0a"], ["#B38AFF", "#0a0a0a"]];
+  // rose, salmon, ochre, sage, teal, steel, lavender
+  const ACCENTS = [["#DA94A0", "#0a0a0a"], ["#FFA58A", "#0a0a0a"], ["#DCAF61", "#0a0a0a"], ["#98BD90", "#0a0a0a"], ["#6FBAB9", "#0a0a0a"], ["#7BA9D8", "#0a0a0a"], ["#B38AFF", "#0a0a0a"]];
   const root = document.documentElement.style;
   let current = -1;
   function show(i) {

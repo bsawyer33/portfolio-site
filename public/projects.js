@@ -30,6 +30,7 @@ window.SITE = {
 //  brand  : the headline of each row, written exactly as the brand writes it.
 //  title  : the project name, shown small after the brand.
 //  hover   : optional hover color for that row, like "#ffffff".
+//            Otherwise rows run rose, salmon, ochre, sage, teal, steel, lavender.
 //  vertical: add "vertical: true," for tall (9:16) videos.
 window.PROJECTS = [
   {
@@ -82,7 +83,6 @@ window.PROJECTS = [
     title: "Club Sandwich",
     role: "Producer / Editor",
     preview: "media/club-sandwich.mp4",
-    hover: "#ffffff", // hover color; leave out to use the pink / peach / lavender cycle
     watch: "https://vimeo.com/1253756323",
   },
 ];
