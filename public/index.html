@@ -254,7 +254,7 @@
   addEventListener("mousemove", (e) => { cur.style.left = e.clientX + "px"; cur.style.top = e.clientY + "px"; });
   $("list").addEventListener("mouseenter", () => cur.classList.add("on"));
   $("list").addEventListener("mouseleave", () => cur.classList.remove("on"));
-  $("hero").addEventListener("mouseenter", () => { cur.textContent = S.reel.watch ? "▶ Play reel" : "↓ View work"; cur.classList.add("on"); });
+  $("hero").addEventListener("mouseenter", () => { root.setProperty("--accent", "#FFA58A"); root.setProperty("--accent-ink", "#0a0a0a"); cur.textContent = S.reel.watch ? "▶ Play reel" : "↓ View work"; cur.classList.add("on"); });
   $("hero").addEventListener("mouseleave", () => { cur.textContent = "▶ Watch"; cur.classList.remove("on"); });
   const hasReel = !!S.reel.watch;
   if (!hasReel) document.querySelector(".play-reel").lastChild.textContent = "View work";
