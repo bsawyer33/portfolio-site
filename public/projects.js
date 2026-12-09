@@ -10,7 +10,7 @@
 
 window.SITE = {
   name: "bardo",
-  role: "Braeden Sawyer | Producer · Editor · Shooter",
+  role: "Braeden Sawyer | Editor · Producer · Shooter",
   location: "",
   about:
     // \n starts a new line on the page
@@ -29,6 +29,7 @@ window.SITE = {
 // Order here = order on the page.
 //  brand  : the headline of each row, written exactly as the brand writes it.
 //  title  : the project name, shown small after the brand.
+//  hover   : optional hover color for that row, like "#ffffff".
 //  vertical: add "vertical: true," for tall (9:16) videos.
 window.PROJECTS = [
   {
@@ -36,6 +37,7 @@ window.PROJECTS = [
     title: "EQ Presents: Tim Swift",
     role: "Producer / Director / Editor",
     preview: "media/tim-swift.mp4",
+    hover: "#ffffff", // hover color; leave out to use orange / purple / pink
     watch: "https://vimeo.com/305553782",
   },
   {

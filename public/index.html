@@ -130,6 +130,10 @@
     .row .inline { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #111; order: -1; }
     header nav { gap: 14px; }
   }
+  @media (max-width: 760px) {
+    #hero-role .sep { display: none; }
+    #hero-role .part { display: block; }
+  }
   @media (prefers-reduced-motion: reduce) {
     body::after, .rec::before { animation: none; }
   }
@@ -178,7 +182,11 @@
   // ── fill in text ──
   document.title = `${S.name} — ${S.role}`;
   $("brand").textContent = S.name;
-  $("hero-role").textContent = S.role;
+  // "Name | Jobs" shows on one line, or two lines on phones
+  S.role.split("|").forEach((part, i) => {
+    if (i) $("hero-role").append(Object.assign(document.createElement("span"), { className: "sep", textContent: " | " }));
+    $("hero-role").append(Object.assign(document.createElement("span"), { className: "part", textContent: part.trim() }));
+  });
   if (S.reel.poster) $("hero-video").poster = S.reel.poster;
   $("hero-video").src = S.reel.preview;
   $("about-text").textContent = S.about;
@@ -228,7 +236,8 @@
   const root = document.documentElement.style;
   let current = -1;
   function show(i) {
-    const [a, ink] = ACCENTS[i % ACCENTS.length];
+    const k = P.slice(0, i).filter((q) => !q.hover).length; // rows with their own hover color don't count
+    const [a, ink] = P[i].hover ? [P[i].hover, "#0a0a0a"] : ACCENTS[k % ACCENTS.length];
     root.setProperty("--accent", a); root.setProperty("--accent-ink", ink);
     stage.classList.add("on");
     if (i === current) return;
